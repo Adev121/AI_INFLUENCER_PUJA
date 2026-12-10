@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "character_id": 2,
+  "character_name": "Pooja",
+  "character": {
+    "age": 31,
+    "identity": "Fictional adult Indian woman; warm fair complexion, hazel-green eyes, softly defined eyebrows, refined nose, feminine jawline, gentle natural smile, small red bindi.",
+    "hair": "Long, voluminous, wavy dark-brown hair",
+    "build": "Natural and curvy adult feminine physique with realistic proportions",
+    "signature_details": "Small red bindi, recognizable eyes, same facial proportions and natural smile",
+    "identity_lock": true
+  },
+  "base_prompt": "Create Pooja, the same fictional adult woman aged 31, in every image. IDENTITY: Fictional adult Indian woman; warm fair complexion, hazel-green eyes, softly defined eyebrows, refined nose, feminine jawline, gentle natural smile, small red bindi. Hair: Long, voluminous, wavy dark-brown hair. Build: Natural and curvy adult feminine physique with realistic proportions. Signature details: Small red bindi, recognizable eyes, same facial proportions and natural smile. Preserve the same recognizable face, facial proportions, age, hair identity, and signature features. Do not create a different person. If a reference image is provided, use it as the primary identity reference and do not copy its pose, outfit, or background unless requested. Depict an adult in fully opaque clothing and tasteful, non-explicit, non-sexualized styling.",
+  "reference_image": "puja.png",
+  "updated_at": "2026-12-10T06:51:36+00:00"
+}

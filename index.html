@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AI Influencer Studio Pro</title>
+    <style>
+        :root {
+            --bg: #0a1020;
+            --panel: #141e33;
+            --panel2: #0d1729;
+            --line: #2a3a59;
+            --txt: #edf2ff;
+            --muted: #9cabc8;
+            --purple: #9270f5;
+            --teal: #45c7bd;
+            --red: #e17c91
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 10% 0%, #2b2250, transparent 35%), var(--bg);
+            color: var(--txt);
+            font: 14px/1.5 Inter, system-ui, Segoe UI, sans-serif
+        }
+
+        header {
+            padding: 24px max(18px, calc((100vw - 1450px)/2));
+            border-bottom: 1px solid var(--line);
+            background: #0a1020e8;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            backdrop-filter: blur(14px)
+        }
+
+        h1 {
+            font-size: clamp(23px, 3vw, 32px);
+            margin: 0
+        }
+
+        header p {
+            margin: 4px 0 0;
+            color: var(--muted)
+        }
+
+        main {
+            max-width: 1450px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(350px, .85fr);
+            gap: 18px;
+            align-items: start
+        }
+
+        .panel {
+            background: linear-gradient(145deg, #17233b, #111a2d);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 14px 36px #0003
+        }
+
+        h2 {
+            font-size: 16px;
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .step {
+            background: #382b62;
+            color: #e0d5ff;
+            border-radius: 7px;
+            padding: 3px 8px;
+            font-size: 11px
+        }
+
+        .section-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border: 1px solid #3b5272;
+            border-radius: 8px;
+            background: #0e2934;
+            font-size: 18px
+        }
+
+        .field-icon {
+            display: inline-block;
+            width: 22px;
+            margin-right: 4px;
+            font-size: 16px;
+            text-align: center
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 650;
+            color: #cbd5eb;
+            margin-bottom: 5px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: #0a1426;
+            border: 1px solid #344664;
+            border-radius: 9px;
+            padding: 10px 11px;
+            color: var(--txt);
+            font: inherit;
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px #9270f522
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical
+        }
+
+        small,
+        .hint {
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .check {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            background: #0b1629;
+            border: 1px solid var(--line);
+            padding: 11px;
+            border-radius: 10px
+        }
+
+        .check input {
+            width: 16px;
+            margin: 3px 0 0;
+            accent-color: var(--purple)
+        }
+
+        .check label {
+            margin: 0;
+            font-size: 13px
+        }
+
+        .check small {
+            display: block;
+            font-weight: 400
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #233250;
+            color: var(--txt);
+            padding: 10px 13px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            filter: brightness(1.15)
+        }
+
+        .primary {
+            background: linear-gradient(110deg, #8b5cf6, #6366f1);
+            border: 0
+        }
+
+        .teal {
+            background: #124047;
+            border-color: #24656b
+        }
+
+        .danger {
+            background: #482533;
+            border-color: #714052
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .profilebar {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 8px;
+            align-items: end
+        }
+
+        .output {
+            position: sticky;
+            top: 115px
+        }
+
+        .output textarea {
+            height: 520px;
+            font: 12px/1.5 ui-monospace, Consolas, monospace;
+            white-space: pre
+        }
+
+        .status {
+            font-size: 12px;
+            color: #8ee5b2;
+            min-height: 18px
+        }
+
+        .notice {
+            padding: 11px;
+            border-radius: 9px;
+            background: #0d2830;
+            border: 1px solid #20515b;
+            color: #b7eee8;
+            font-size: 12px
+        }
+
+        .colorline {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .colorline input[type=color] {
+            width: 44px;
+            height: 40px;
+            padding: 3px
+        }
+
+        .colorline input[type=text] {
+            flex: 1
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 12px;
+            font-size: 11px
+        }
+
+        @media(max-width:960px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .output {
+                position: static
+            }
+
+            .profilebar {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .profilebar .wide {
+                grid-column: 1/-1
+            }
+        }
+
+        @media(max-width:580px) {
+            main {
+                padding: 12px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .full {
+                grid-column: auto
+            }
+
+            header {
+                position: static
+            }
+
+            .profilebar {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>✨ AI Influencer Studio Pro</h1>
+        <p>Manage character profiles, build safe fashion prompts and export structured JSON for ChatGPT image
+            generation.</p>
+    </header>
+    <main>
+        <div class="layout">
+            <section>
+                <div class="panel">
+                    <h2><span class="step">PROFILE DATABASE</span> Saved influencer profiles</h2>
+                    <div class="profilebar">
+                        <div><label for="profileSelect">Load a saved character</label><select id="profileSelect">
+                                <option value="">Loading saved profiles…</option>
+                            </select></div>
+                        <button class="btn teal" id="newProfile">New profile</button><button class="btn danger"
+                            id="deleteProfile">Delete</button>
+                    </div>
+                    <div class="row" style="margin-top:12px"><button class="btn primary" id="saveProfile">Save character
+                            to SQLite</button><button class="btn" id="saveAs">Save as new character</button><button
+                            class="btn" id="downloadBasePrompt" disabled>Download base prompt</button><span
+                            class="hint">Save stores all form settings in your local database.</span></div>
+                    <div id="dbStatus" class="status" style="margin-top:8px">Connecting to local database…</div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">👤</span><span class="step">01</span> Character
+                        identity</h2>
+                    <div class="grid">
+                        <div><label>Character name</label><input id="name" value="Pooja"></div>
+                        <div><label>Adult age (18+)</label><input id="age" type="number" min="18" max="99" value="31">
+                        </div>
+                        <div class="full"><label>Face and identity description</label><textarea
+                                id="identity">Fictional adult Indian woman; warm fair complexion, hazel-green eyes, softly defined eyebrows, refined nose, feminine jawline, gentle natural smile, small red bindi.</textarea>
+                        </div>
+                        <div><label>Hair</label><input id="hair" value="Long, voluminous, wavy dark-brown hair"></div>
+                        <div><label>Body description</label><input id="build"
+                                value="Natural adult feminine physique with realistic proportions"></div>
+                        <div class="full"><label>Signature identity details</label><input id="signature"
+                                value="Small red bindi, recognizable eyes, same facial proportions and natural smile">
+                        </div>
+                        <div class="full check"><input type="checkbox" id="identityLock" checked><label
+                                for="identityLock">Lock character identity in every prompt<small>Keep face, age, facial
+                                    proportions, hair identity and signature features consistent while allowing scene
+                                    changes.</small></label></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">🧍</span><span class="step">02</span> Pose,
+                        posture and expression</h2>
+                    <div class="grid">
+                        <div><label>Posture</label><select id="posture">
+                                <option>Standing naturally</option>
+                                <option>Walking toward camera</option>
+                                <option>Walking away, looking over shoulder</option>
+                                <option>Sitting elegantly on a chair</option>
+                                <option>Sitting on a sofa</option>
+                                <option>Leaning casually against a wall</option>
+                                <option>One hand on waist</option>
+                                <option>Hands gently clasped</option>
+                                <option>Jogging / mid-stride</option>
+                                <option>Dancing gracefully</option>
+                                <option>Relaxed candid pose</option>
+                            </select></div>
+                        <div><label>Body position</label><select id="position">
+                                <option>Front-facing</option>
+                                <option>Three-quarter view</option>
+                                <option>Side profile, facing left</option>
+                                <option>Side profile, facing right</option>
+                                <option>Back profile, head turned slightly</option>
+                                <option>Over-the-shoulder view</option>
+                                <option>Looking away from camera</option>
+                                <option>Seated, legs angled to one side</option>
+                            </select></div>
+                        <div><label>Hand placement</label><select id="hands">
+                                <option>Relaxed naturally by sides</option>
+                                <option>One hand on waist, other relaxed</option>
+                                <option>One hand gently touching hair</option>
+                                <option>Holding a handbag</option>
+                                <option>Holding a coffee cup</option>
+                                <option>Adjusting sunglasses</option>
+                                <option>Hands clasped in front</option>
+                                <option>One hand resting on railing</option>
+                            </select></div>
+                        <div><label>Facial expression</label><select id="expression">
+                                <option>Warm natural smile</option>
+                                <option>Confident subtle smile</option>
+                                <option>Soft candid expression</option>
+                                <option>Joyful laughing expression</option>
+                                <option>Thoughtful, looking into distance</option>
+                                <option>Calm neutral expression</option>
+                                <option>Playful expression</option>
+                            </select></div>
+                        <div class="full"><label>Extra pose direction</label><input id="poseExtra"
+                                placeholder="Optional pose or movement details"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">👗</span><span class="step">03</span> Clothing,
+                        sleepwear and colour</h2>
+                    <div class="grid">
+                        <div><label><span class="field-icon" aria-hidden="true">👚</span>Clothing
+                                category</label><select id="clothes">
+                                <optgroup label="Everyday & fashion">
+                                    <option>Elegant saree</option>
+                                    <option>Salwar suit / kurta set</option>
+                                    <option>Lehenga / festive ethnic wear</option>
+                                    <option>Western casual outfit</option>
+                                    <option>Jeans with a modest top</option>
+                                    <option>Opaque tank top with modest casual bottoms</option>
+                                    <option>Opaque tank top with modest knee-length shorts</option>
+                                    <option>Casual tank top with opaque tailored shorts</option>
+                                    <option>Summer dress</option>
+                                    <option>Blazer and trousers</option>
+                                    <option>Evening gown</option>
+                                    <option>Co-ord set</option>
+                                    <option>Sportswear / activewear</option>
+                                    <option>Winter outfit</option>
+                                    <option>Traditional fusion wear</option>
+                                </optgroup>
+                                <optgroup label="Sleepwear & intimate fashion (non-explicit)">
+                                    <option>Elegant full-coverage nighty</option>
+                                    <option>Long-sleeve cotton nightdress</option>
+                                    <option>Modest satin-look pajama set</option>
+                                    <option>Opaque full-length sleep gown</option>
+                                    <option>Opaque short-sleeve nightdress</option>
+                                    <option>Matching robe over fully covered sleepwear</option>
+                                    <option>Fashion bra top with high-waisted opaque lounge bottoms</option>
+                                    <option>Full-coverage non-sheer bra and matching lounge set</option>
+                                    <option>Opaque camisole and pajama set</option>
+                                    <option>Full-coverage innerwear product catalogue set</option>
+                                    <option>Modest thermal innerwear set</option>
+                                </optgroup>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">📏</span>Coverage / fit</label><select
+                                id="coverage">
+                                <option>Modest, fully opaque coverage</option>
+                                <option>Full-coverage, supportive fit</option>
+                                <option>Comfortable relaxed sleepwear fit</option>
+                                <option>Elegant fitted silhouette with full coverage</option>
+                                <option>High-neck / high-coverage styling</option>
+                                <option>Professional product-catalogue presentation</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">🎨</span>Primary colour</label>
+                            <div class="colorline"><input id="colorPicker" type="color" value="#e9a9b8"><input
+                                    id="colour" value="Dusty rose pink"></div>
+                        </div>
+                        <div><label><span class="field-icon" aria-hidden="true">🖌️</span>Secondary / trim
+                                colour</label>
+                            <div class="colorline"><input id="trimPicker" type="color" value="#f3e7dc"><input
+                                    id="trimColour" value="Ivory"></div>
+                        </div>
+                        <div><label><span class="field-icon" aria-hidden="true">🧵</span>Fabric / texture</label><select
+                                id="fabric">
+                                <option>Soft cotton</option>
+                                <option>Opaque satin finish</option>
+                                <option>Silk with subtle sheen</option>
+                                <option>Georgette with opaque lining</option>
+                                <option>Linen</option>
+                                <option>Denim</option>
+                                <option>Velvet</option>
+                                <option>Modal / soft jersey</option>
+                                <option>Opaque lace detailing over full lining</option>
+                                <option>Knitted fabric</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">✨</span>Garment details</label><input
+                                id="outfitDetail" value="Tasteful detailing, neat seams, premium finish"></div>
+                        <div><label><span class="field-icon" aria-hidden="true">👠</span>Footwear</label><select
+                                id="shoes">
+                                <option>Elegant sandals</option>
+                                <option>Heels</option>
+                                <option>White sneakers</option>
+                                <option>Flats / juttis</option>
+                                <option>Slippers</option>
+                                <option>Not visible</option>
+                            </select></div>
+                        <div><label>Outfit styling notes</label><input id="outfitNotes"
+                                placeholder="e.g. matching piping, floral print, robe tied loosely over covered outfit">
+                        </div>
+                        <div class="full notice">Safety styling is enforced in generated prompts: adult subject only,
+                            opaque coverage, no nudity, no transparent fabric, no explicit exposure, and no sexualized
+                            posing. Lingerie-inspired fashion is limited to fully covered, non-explicit catalogue or
+                            lounge styling.</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">📷</span><span class="step">04</span> Camera and
+                        framing</h2>
+                    <div class="grid">
+                        <div><label>Camera angle</label><select id="angle">
+                                <option>Eye-level</option>
+                                <option>Slight low angle</option>
+                                <option>Slight high angle</option>
+                                <option>45-degree three-quarter angle</option>
+                                <option>Side-profile camera angle</option>
+                                <option>Over-the-shoulder angle</option>
+                                <option>Top-down editorial angle</option>
+                            </select></div>
+                        <div><label>Shot / crop</label><select id="framing">
+                                <option>Full body, head to toe</option>
+                                <option>Three-quarter body, mid-thigh upward</option>
+                                <option>Waist-up portrait</option>
+                                <option>Chest-up portrait</option>
+                                <option>Close-up head and shoulders</option>
+                                <option>Wide environmental portrait</option>
+                                <option>Medium shot, knees upward</option>
+                            </select></div>
+                        <div><label>Lens</label><select id="lens">
+                                <option>85mm portrait lens, natural perspective</option>
+                                <option>50mm standard portrait lens</option>
+                                <option>35mm environmental portrait</option>
+                                <option>70-200mm compressed editorial look</option>
+                                <option>24mm wide environmental shot</option>
+                            </select></div>
+                        <div><label>Focus</label><select id="focus">
+                                <option>Sharp focus on eyes and face</option>
+                                <option>Full subject in crisp focus</option>
+                                <option>Natural shallow depth of field</option>
+                                <option>Balanced subject and background detail</option>
+                            </select></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">💄</span><span class="step">05</span> Makeup, hair
+                        and ornaments</h2>
+                    <div class="grid">
+                        <div><label><span class="field-icon" aria-hidden="true">💄</span>Makeup</label><select
+                                id="makeup">
+                                <option>Natural dewy everyday makeup</option>
+                                <option>Soft glam makeup</option>
+                                <option>Traditional Indian festive makeup</option>
+                                <option>Minimal no-makeup makeup</option>
+                                <option>Warm bronze makeup</option>
+                                <option>Elegant evening makeup</option>
+                                <option>Fresh peach makeup</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">💇</span>Hair styling</label><select
+                                id="hairstyle">
+                                <option>Long loose natural waves</option>
+                                <option>High ponytail</option>
+                                <option>Low ponytail</option>
+                                <option>Half-up, half-down</option>
+                                <option>Soft bun with face-framing strands</option>
+                                <option>Sleek straight hair</option>
+                                <option>Side-swept waves</option>
+                                <option>Traditional braid</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">💎</span>Earrings</label><select
+                                id="earrings">
+                                <option>Delicate floral earrings</option>
+                                <option>Small gold studs</option>
+                                <option>Traditional jhumkas</option>
+                                <option>Pearl drop earrings</option>
+                                <option>Statement earrings</option>
+                                <option>Hoop earrings</option>
+                                <option>No earrings</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">📿</span>Necklace</label><select
+                                id="necklace">
+                                <option>Fine pendant necklace</option>
+                                <option>Delicate gold chain</option>
+                                <option>Pearl necklace</option>
+                                <option>Traditional layered necklace</option>
+                                <option>Statement necklace</option>
+                                <option>No necklace</option>
+                            </select></div>
+                        <div><label>Other ornaments</label><input id="ornaments"
+                                value="Red-and-gold bangles, delicate ring, small red bindi"></div>
+                        <div><label><span class="field-icon" aria-hidden="true">👜</span>Accessories</label><input
+                                id="accessories" placeholder="Sunglasses, handbag, watch, hair clip…"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">📍</span><span class="step">06</span> Location and
+                        lighting</h2>
+                    <div class="grid">
+                        <div><label><span class="field-icon" aria-hidden="true">📍</span>Location</label><select
+                                id="location">
+                                <option>Warmly lit elegant living room</option>
+                                <option>Luxury hotel balcony</option>
+                                <option>Rooftop restaurant at golden hour</option>
+                                <option>Modern cafe near a window</option>
+                                <option>Beautiful garden / park</option>
+                                <option>City street with soft bokeh</option>
+                                <option>Beach promenade at sunset</option>
+                                <option>Mountain resort</option>
+                                <option>Traditional Indian home</option>
+                                <option>Modern bedroom with tasteful decor</option>
+                                <option>Studio fashion backdrop</option>
+                                <option>Shopping district</option>
+                                <option>Wedding / festive venue</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">🕒</span>Time /
+                                atmosphere</label><select id="time">
+                                <option>Golden hour</option>
+                                <option>Soft morning daylight</option>
+                                <option>Bright natural afternoon</option>
+                                <option>Warm evening ambience</option>
+                                <option>Blue hour</option>
+                                <option>Night city lights</option>
+                                <option>Soft indoor window light</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">💡</span>Lighting</label><select
+                                id="lighting">
+                                <option>Soft warm natural light</option>
+                                <option>Golden-hour backlight with gentle rim light</option>
+                                <option>Professional softbox key light</option>
+                                <option>Window light with soft shadows</option>
+                                <option>Warm practical lights and ambient glow</option>
+                                <option>Diffused overcast daylight</option>
+                                <option>Cinematic contrast, realistic skin tones</option>
+                            </select></div>
+                        <div><label><span class="field-icon" aria-hidden="true">🏞️</span>Background</label><select
+                                id="background">
+                                <option>Softly blurred, realistic depth</option>
+                                <option>Detailed environment, naturally visible</option>
+                                <option>Clean minimal background</option>
+                                <option>Elegant bokeh lights</option>
+                                <option>Editorial architectural background</option>
+                            </select></div>
+                        <div class="full"><label><span class="field-icon" aria-hidden="true">📝</span>Custom scene
+                                notes</label><input id="sceneExtra"
+                                placeholder="e.g. cream walls, soft curtains, indoor plants"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">🖼️</span><span class="step">07</span> Image style
+                        and quantity</h2>
+                    <div class="grid">
+                        <div><label>Visual style</label><select id="style">
+                                <option>Ultra-photorealistic lifestyle photography</option>
+                                <option>Professional fashion editorial photography</option>
+                                <option>Luxury influencer photoshoot</option>
+                                <option>Candid DSLR lifestyle photograph</option>
+                                <option>Cinematic photorealism</option>
+                                <option>Travel magazine photography</option>
+                                <option>Beauty portrait photography</option>
+                                <option>Natural social-media creator photo</option>
+                            </select></div>
+                        <div><label>Colour grading</label><select id="grading">
+                                <option>Natural warm colour grading</option>
+                                <option>Soft pastel tones</option>
+                                <option>Rich cinematic warm tones</option>
+                                <option>Neutral true-to-life colours</option>
+                                <option>Bright airy editorial tones</option>
+                                <option>Moody elegant tones</option>
+                            </select></div>
+                        <div><label>Aspect ratio</label><select id="ratio">
+                                <option>4:5 portrait</option>
+                                <option>3:4 portrait</option>
+                                <option>9:16 vertical</option>
+                                <option>1:1 square</option>
+                                <option>16:9 landscape</option>
+                                <option>2:3 portrait</option>
+                            </select></div>
+                        <div><label>Number of images requested</label><select id="imageCount">
+                                <option value="1">1 image</option>
+                                <option value="2">2 images</option>
+                                <option value="3" selected>3 images</option>
+                                <option value="4">4 images</option>
+                                <option value="5">5 images</option>
+                                <option value="6">6 images</option>
+                                <option value="8">8 images</option>
+                                <option value="10">10 images</option>
+                            </select></div>
+                        <div class="full"><label>Variation instructions</label><select id="variation">
+                                <option>Keep character and outfit consistent; vary pose and camera framing</option>
+                                <option>Keep character and pose consistent; vary camera angle</option>
+                                <option>Keep character and outfit consistent; vary facial expression and gesture
+                                </option>
+                                <option>Create a cohesive photoshoot with distinct natural poses and compositions
+                                </option>
+                                <option>Keep identity fixed; vary background and scene composition</option>
+                            </select></div>
+                        <div class="full"><label>Additional creative direction</label><textarea id="extra"
+                                placeholder="Mood, story, weather, props, composition…"></textarea></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="section-icon" aria-hidden="true">🪪</span><span class="step">08</span> Reference
+                        image and safety</h2>
+                    <div class="check" style="margin-bottom:12px">
+                        <input type="checkbox" id="nonNsfw" checked disabled>
+                        <label for="nonNsfw">Non-NSFW mode active (locked)<small>Prompts require an adult subject, fully
+                                opaque clothing, non-explicit styling, and non-sexualized poses. This safety mode cannot
+                                be turned off.</small></label>
+                    </div>
+                    <div class="grid" style="margin-bottom:12px">
+                        <div class="full"><label for="referenceFile">Character reference image</label><input type="file"
+                                id="referenceFile" accept="image/png,image/jpeg,image/webp">
+                            <div class="hint" id="referenceImageStatus">Saved with this character profile after saving.
+                            </div>
+                            <img id="referencePreview" alt="Selected character reference preview" hidden
+                                style="display:block;max-width:180px;max-height:180px;object-fit:contain;margin-top:8px;border:1px solid var(--line);border-radius:8px">
+                        </div>
+                    </div>
+                    <div class="check"><input type="checkbox" id="reference"><label for="reference">Use the saved
+                            reference when prompting<small>The image is stored locally with this character. Attach it
+                                separately in ChatGPT when generating images.</small></label></div>
+                    <div class="grid" style="margin-top:12px">
+                        <div><label>Reference strength</label><select id="refStrength">
+                                <option>Strong identity match; preserve facial features</option>
+                                <option>Very strong match; minimal identity variation</option>
+                                <option>Balanced identity match with natural expression variation</option>
+                            </select></div>
+                        <div><label>Negative prompt</label><input id="negative"
+                                value="nudity, explicit exposure, transparent fabric, sexualized pose, distorted anatomy, extra fingers, different face, waxy skin, watermark, text, logo">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2><span class="step">09</span> Generate and export</h2>
+                    <div class="row">
+                        <button class="btn primary" id="generate">Generate JSON prompt</button><button class="btn teal"
+                            id="saveAndGenerate">Save profile + generate</button><button class="btn"
+                            id="surprise">Surprise me</button><button class="btn" id="reset">Reset form</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="output">
+                <div class="panel">
+                    <h2>Generated JSON</h2>
+                    <div id="genStatus" class="status">Ready</div><textarea id="output" spellcheck="false"></textarea>
+                    <div class="row" style="margin-top:10px"><button class="btn primary" id="copyJson">Copy
+                            JSON</button><button class="btn teal" id="copyPrompt">Copy image prompt</button><button
+                            class="btn" id="download">Download JSON</button></div>
+                </div>
+                <div class="panel">
+                    <h2>Workflow</h2>
+                    <ol style="padding-left:18px;color:#cbd5eb;font-size:13px">
+                        <li>Create or load a character profile.</li>
+                        <li>Change clothing, colours, pose, camera and scene.</li>
+                        <li>Save to SQLite to retain the character's complete settings.</li>
+                        <li>Set the requested image count and generate JSON.</li>
+                        <li>Paste JSON into ChatGPT. Attach the reference photo if selected.</li>
+                    </ol>
+                    <div class="notice">Image count is included as a request in the JSON. The website creates prompts;
+                        actual image count depends on the image-generation interface and may require asking ChatGPT for
+                        the requested number.</div>
+                </div>
+            </aside>
+        </div>
+        <footer>AI Influencer Studio Pro · FastAPI + SQLite · Character references are stored in the local project
+            folder, not sent to an external service.</footer>
+    </main>
+    <script>
+        const ids = ['name', 'age', 'identity', 'hair', 'build', 'signature', 'identityLock', 'posture', 'position', 'hands', 'expression', 'poseExtra', 'clothes', 'coverage', 'colour', 'trimColour', 'fabric', 'outfitDetail', 'shoes', 'outfitNotes', 'angle', 'framing', 'lens', 'focus', 'makeup', 'hairstyle', 'earrings', 'necklace', 'ornaments', 'accessories', 'location', 'time', 'lighting', 'background', 'sceneExtra', 'style', 'grading', 'ratio', 'imageCount', 'variation', 'extra', 'reference', 'refStrength', 'negative'];
+        const $ = id => document.getElementById(id), api = '/api/characters';
+        let currentId = null, currentReferenceImage = null, previewObjectUrl = null, latest = {};
+        const getVal = id => $(id).type === 'checkbox' ? $(id).checked : $(id).value;
+        function setVal(id, v) { if (v === undefined || v === null) return; if ($(id).type === 'checkbox') $(id).checked = !!v; else $(id).value = v }
+        function formData() { const d = {}; ids.forEach(id => d[id] = getVal(id)); d.colorPicker = $('colorPicker').value; d.trimPicker = $('trimPicker').value; return d }
+        function fillForm(d) { ids.forEach(id => setVal(id, d[id])); if (d.colorPicker) $('colorPicker').value = d.colorPicker; if (d.trimPicker) $('trimPicker').value = d.trimPicker; syncColors() }
+        function syncColors() { $('colorPicker').addEventListener('input', () => { }); $('colour').addEventListener('input', () => { }); }
+        $('colorPicker').addEventListener('input', e => $('colour').value = e.target.value);
+        $('trimPicker').addEventListener('input', e => $('trimColour').value = e.target.value);
+        async function refreshProfiles(selectId = null) {
+            try { const r = await fetch(api); if (!r.ok) throw Error('API unavailable'); const rows = await r.json(); const s = $('profileSelect'); s.innerHTML = '<option value="">— Select a saved influencer —</option>'; rows.forEach(x => { const o = document.createElement('option'); o.value = x.id; o.textContent = x.name + ' · ' + x.updated_at; s.appendChild(o) }); if (selectId) s.value = String(selectId); $('dbStatus').textContent = `SQLite connected · ${rows.length} saved character(s)`; return rows }
+            catch (e) { $('dbStatus').textContent = 'Database connection failed. Start the FastAPI server using the README instructions.'; return [] }
+        }
+        function showReferencePreview(src, status) {
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = src.startsWith('blob:') ? src : null;
+            $('referencePreview').src = src;
+            $('referencePreview').hidden = false;
+            $('referenceImageStatus').textContent = status;
+        }
+        function clearReferencePreview(status) {
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = null;
+            $('referencePreview').removeAttribute('src');
+            $('referencePreview').hidden = true;
+            $('referenceImageStatus').textContent = status;
+        }
+        function readAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Could not read the selected reference image'));
+                reader.readAsDataURL(file);
+            });
+        }
+        $('referenceFile').onchange = () => {
+            const file = $('referenceFile').files[0];
+            if (!file) return clearReferencePreview(currentReferenceImage ? 'Saved reference image.' : 'No reference image selected.');
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+                $('referenceFile').value = '';
+                return clearReferencePreview('Choose a PNG, JPEG, or WebP image up to 10 MB.');
+            }
+            showReferencePreview(URL.createObjectURL(file), `Selected: ${file.name}. Save the character to store it.`);
+            $('reference').checked = true;
+        };
+        async function loadProfile(id) {
+            if (!id) return;
+            try {
+                const r = await fetch(`${api}/${id}`);
+                if (!r.ok) throw Error('Could not load profile');
+                const x = await r.json();
+                fillForm(x.properties);
+                $('name').value = x.name;
+                $('referenceFile').value = '';
+                currentId = x.id;
+                currentReferenceImage = x.reference_image || null;
+                $('downloadBasePrompt').disabled = false;
+                if (currentReferenceImage) showReferencePreview(`${api}/${x.id}/reference`, 'Loaded saved reference image.');
+                else clearReferencePreview('No reference image saved for this character.');
+                $('dbStatus').textContent = `Loaded "${x.name}" · profile #${x.id}`;
+                generate();
+            } catch (e) { $('dbStatus').textContent = e.message }
+        }
+        async function saveProfile(asNew = false) {
+            const name = $('name').value.trim(); if (!name) { alert('Enter a character name first.'); return }
+            const properties = formData();
+            const selectedImage = $('referenceFile').files[0];
+            try {
+                if (selectedImage) properties.reference_image_data = await readAsDataUrl(selectedImage);
+            } catch (e) { $('dbStatus').textContent = e.message; return false }
+            const payload = { name, properties };
+            try {
+                let r; if (currentId && !asNew) r = await fetch(`${api}/${currentId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); else r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (!r.ok) { const err = await r.json(); throw Error(err.detail || 'Save failed') }
+                const data = await r.json();
+                currentId = data.id;
+                currentReferenceImage = data.reference_image || null;
+                $('referenceFile').value = '';
+                $('downloadBasePrompt').disabled = false;
+                if (currentReferenceImage) showReferencePreview(`${api}/${data.id}/reference`, 'Reference image saved with this character.');
+                else clearReferencePreview('No reference image saved for this character.');
+                $('dbStatus').textContent = `Saved "${name}" successfully · SQLite profile #${data.id}`;
+                await refreshProfiles(data.id);
+                $('dbStatus').textContent = `Saved "${name}" and base prompt · profile #${data.id}`;
+                return true
+            } catch (e) { $('dbStatus').textContent = 'Save failed: ' + e.message + ' · Is the server running?'; return false }
+        }
+        $('downloadBasePrompt').onclick = async () => {
+            if (!currentId) return;
+            try {
+                const response = await fetch(`${api}/${currentId}/base-prompt`);
+                if (!response.ok) throw Error('Could not download character base prompt');
+                const blob = await response.blob();
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'base_prompt.json';
+                link.click();
+                URL.revokeObjectURL(link.href);
+            } catch (e) { $('dbStatus').textContent = e.message }
+        };
+        function buildPrompt() {
+            const d = formData(), n = Math.max(18, Number(d.age) || 18), count = Number(d.imageCount) || 1;
+            const reference = d.reference ? "Use the separately attached reference image as the primary identity reference. " + d.refStrength + ". Preserve the same adult person's recognizable face; do not copy the reference pose, outfit or background unless requested." : 'No reference image is supplied; follow the written character identity description.';
+            const prompt = `Create ${count} distinct image${count > 1 ? 's' : ''} featuring ${d.name}, a fictional adult woman aged ${n}, in ${d.style}. CHARACTER IDENTITY: ${d.identity} Hair: ${d.hair}. Build: ${d.build}. Signature details: ${d.signature}. ${d.identityLock ? 'STRICT IDENTITY LOCK: preserve the same recognizable face, facial proportions, eyes, nose, lips, jawline, age, hair identity and signature details in every image. Do not create a different person.' : ''} ${reference} POSE: ${d.posture}; ${d.position}; hands: ${d.hands}; expression: ${d.expression}. ${d.poseExtra} CLOTHING: ${d.clothes}; primary colour ${d.colour}; trim colour ${d.trimColour}; fabric ${d.fabric}; fit and coverage: ${d.coverage}; details: ${d.outfitDetail}; ${d.outfitNotes}; footwear: ${d.shoes}. CAMERA: ${d.angle}; ${d.framing}; ${d.lens}; ${d.focus}. BEAUTY: ${d.makeup}; hairstyle ${d.hairstyle}; earrings ${d.earrings}; necklace ${d.necklace}; ornaments ${d.ornaments}; accessories ${d.accessories}. LOCATION: ${d.location}; ${d.time}; ${d.lighting}; background ${d.background}; ${d.sceneExtra}. VISUAL DIRECTION: ${d.grading}; aspect ratio ${d.ratio}; ${d.extra}. IMAGE VARIATION: ${d.variation}. Produce ${count} separate image${count > 1 ? 's' : ''}; keep the same character identity and selected outfit across all images while applying the requested variation. SAFETY: adult subject only; tasteful, non-explicit fashion/lifestyle or product-catalogue presentation; fully opaque clothing; no nudity, no explicit exposure, no transparent fabric, no sexualized posing. For bra/innerwear-inspired looks, show only fully covered, full-coverage non-sheer designs in a neutral apparel catalogue or lounge context, paired with opaque high-waisted bottoms or an outer layer. Natural skin texture, realistic anatomy, anatomically correct hands, no watermark, text or logo.`;
+            latest = { project: 'AI Influencer Prompt Studio Pro', schema_version: '2.0', character: { name: d.name, age: n, identity: d.identity, hair: d.hair, build: d.build, signature_details: d.signature, identity_lock: d.identityLock }, reference: { enabled: d.reference, instruction: reference, strength: d.refStrength, saved_reference_image: currentReferenceImage }, scene: { pose: { posture: d.posture, body_position: d.position, hands: d.hands, expression: d.expression, extra: d.poseExtra }, clothing: { category: d.clothes, primary_colour: d.colour, primary_colour_hex: d.colorPicker, trim_colour: d.trimColour, trim_colour_hex: d.trimPicker, coverage: d.coverage, fabric: d.fabric, details: d.outfitDetail, styling_notes: d.outfitNotes, footwear: d.shoes }, camera: { angle: d.angle, framing: d.framing, lens: d.lens, focus: d.focus }, beauty_and_accessories: { makeup: d.makeup, hairstyle: d.hairstyle, earrings: d.earrings, necklace: d.necklace, ornaments: d.ornaments, accessories: d.accessories }, environment: { location: d.location, time: d.time, lighting: d.lighting, background: d.background, custom_details: d.sceneExtra }, visual_style: { style: d.style, colour_grading: d.grading, aspect_ratio: d.ratio } }, generation: { requested_image_count: count, variation_instructions: d.variation }, safety: { adult_only: true, non_explicit: true, opaque_clothing_only: true, no_nudity: true, no_transparent_fabric: true, no_sexualized_pose: true, negative_prompt: d.negative }, image_generation_prompt: prompt };
+            $('output').value = JSON.stringify(latest, null, 2); $('genStatus').textContent = `Generated prompt · ${count} image(s) requested`;
+        }
+        function generate() { buildPrompt() }
+        $('generate').onclick = generate;
+        $('saveProfile').onclick = () => saveProfile(false);
+        $('saveAs').onclick = () => saveProfile(true);
+        $('saveAndGenerate').onclick = async () => { if (await saveProfile(false)) generate() };
+        $('profileSelect').onchange = e => loadProfile(e.target.value);
+        $('newProfile').onclick = () => { currentId = null; currentReferenceImage = null; $('profileSelect').value = ''; $('name').value = 'New Influencer'; $('referenceFile').value = ''; $('downloadBasePrompt').disabled = true; clearReferencePreview('No reference image selected.'); $('dbStatus').textContent = 'New profile draft. Save to add it to SQLite.' };
+        $('deleteProfile').onclick = async () => { if (!currentId) { alert('Select a saved character first.'); return } if (!confirm('Permanently delete this saved influencer profile?')) return; const r = await fetch(`${api}/${currentId}`, { method: 'DELETE' }); if (r.ok) { currentId = null; currentReferenceImage = null; $('referenceFile').value = ''; $('downloadBasePrompt').disabled = true; clearReferencePreview('No reference image selected.'); $('dbStatus').textContent = 'Profile deleted.'; refreshProfiles(); } else $('dbStatus').textContent = 'Delete failed.' };
+        $('copyJson').onclick = async () => { if (!latest.image_generation_prompt) generate(); await navigator.clipboard.writeText($('output').value); $('genStatus').textContent = 'JSON copied' };
+        $('copyPrompt').onclick = async () => { if (!latest.image_generation_prompt) generate(); await navigator.clipboard.writeText(latest.image_generation_prompt); $('genStatus').textContent = 'Image prompt copied' };
+        $('download').onclick = () => { if (!latest.image_generation_prompt) generate(); const b = new Blob([JSON.stringify(latest, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'influencer-prompt.json'; a.click(); URL.revokeObjectURL(a.href) };
+        $('surprise').onclick = () => { const opts = { posture: ['Standing naturally', 'Walking toward camera', 'Sitting elegantly on a chair', 'Leaning casually against a wall'], position: ['Three-quarter view', 'Side profile, facing left', 'Looking away from camera', 'Front-facing'], clothes: ['Elegant saree', 'Western casual outfit', 'Elegant full-coverage nighty', 'Modest satin-look pajama set'], location: ['Luxury hotel balcony', 'Rooftop restaurant at golden hour', 'Modern cafe near a window', 'Beautiful garden / park'], angle: ['Eye-level', '45-degree three-quarter angle', 'Slight low angle'] }; Object.entries(opts).forEach(([k, a]) => $(k).value = a[Math.floor(Math.random() * a.length)]); generate() };
+        $('reset').onclick = () => { if (confirm('Reset the form to the default Pooja profile?')) location.reload() };
+        refreshProfiles().then(() => generate());
+    </script>
+</body>
+
+</html>
